@@ -74,7 +74,7 @@ const pages:Record<string,Data>={
 {title:"Enquiries and engagements",body:"Services, deliverables, fees, timelines, ownership and responsibilities must be set out in a separate written agreement."},
 {title:"Third-party platforms",body:"Third-party products and platforms are governed by their own terms, availability and policies."}]}
 };
-const cases=[
+const cases: [string,string,string,string][]=[
 ["drain-ridge","Drain Ridge","30 Days","Consistent conversions in the first 30 days from a standing start."],
 ["automatic-masonry","Automatic Masonry","SEO + Paid","First-page rankings and consistent leads through paid media and SEO."],
 ["blackstone-home-services","Blackstone Home Services","3 Locations","Stronger lead flow across three locations in 30 days."],
