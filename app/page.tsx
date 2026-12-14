@@ -40,7 +40,7 @@ const faqs = [
 ];
 
 function CTA({children="Book a discovery call",light=false}:{children?:React.ReactNode;light?:boolean}) {
-  return <a className={`button ${light?"button-light":""}`} href="/contact">{children}<ArrowUpRight size={16}/></Link>;
+  return <Link className={`button ${light?"button-light":""}`} href="/contact">{children}<ArrowUpRight size={16}/></Link>;
 }
 function Eyebrow({children,dark=false}:{children:React.ReactNode;dark?:boolean}) {
   return <div className={`eyebrow ${dark?"dark":""}`}><i/>{children}</div>;
