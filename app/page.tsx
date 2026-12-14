@@ -6,13 +6,13 @@ import Link from "next/link";
 
 const A = "https://www.explore.agency";
 const clients = [
-  ["Vester", "/figma/brands/vester.png"], ["GreenValley Flooring", "/figma/brands/green-valley.png"],
-  ["Envision Improvements", "/figma/brands/envision-improvements.png"], ["Drobot", "/figma/brands/drobot.png"],
-  ["Bryer Roofing", "/figma/brands/bryer-roofing.png"], ["Kozak Group", "/figma/brands/kozak-group.png"],
-  ["New Toronto Group", "/figma/brands/new-toronto.png"], ["BlackStone Home Services", "/figma/brands/blackstone.png"],
-  ["Destiny Roofing", "/figma/brands/destiny-roofing.png"], ["Spectre Sealing", "/figma/brands/spectre-sealing.png"],
-  ["Abacus Furniture", "/figma/brands/abacus-furniture.png"], ["Nuova Stone", "/figma/brands/nuova-stone.png"],
-  ["PE Management Group", "/figma/brands/pe-management.png"], ["Drain Express", "/figma/brands/drain-express.png"],
+ ["Vester", "/figma/brands/vester.png"], ["GreenValley Flooring", "/figma/brands/greenvalley-flooring.png"],
+ ["Envision Improvements", "/figma/brands/envision-improvements.png"], ["Drobot", "/figma/brands/drobot.png"],
+ ["Bryer Roofing", "/figma/brands/bryer-roofing.png"], ["Kozak Group", "/figma/brands/kozak-group.png"],
+ ["New Toronto Group", "/figma/brands/new-toronto-group.png"], ["BlackStone Home Services", "/figma/brands/blackstone-home-services.png"],
+ ["Destiny Roofing", "/figma/brands/destiny-roofing.png"], ["Spectre Sealing", "/figma/brands/spectre-sealing.png"],
+ ["Abacus Furniture", "/figma/brands/abacus-furniture.png"], ["Nuova Stone", "/figma/brands/nuova-stone.png"],
+ ["PE Management Group", "/figma/brands/pe-management-group.png"], ["Drain Express", "/figma/brands/drain-express.png"],
 ];
 const caseStudies = [
   {name:"GreenValley Flooring",slug:"greenvalley-flooring",image:"greenvalley-flooring.jpg",result:"33%",detail:"More conversions in the first four months."},
