@@ -1,107 +1,142 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, ChevronDown, ChevronRight, Check, Play } from "lucide-react";
+import { ArrowUpRight, Menu, X, ChevronDown, Check, Plus, Minus } from "lucide-react";
 
-const services = ["Paid Media", "Website", "SEO & AI SEO", "AI Consulting"];
-const industries = ["Home Services", "Healthcare", "Legal"];
-const questions = [
-  ["Which industries do you focus on?", "We work primarily with home service companies, healthcare providers and legal practices. Our approach is built around the needs, economics and customer journeys of service businesses."],
-  ["What does the agency handle?", "We bring together paid advertising, organic search, websites, landing pages, analytics and lead follow-up so that marketing performance can be measured from first visit to qualified enquiry."],
-  ["When should we expect results?", "Paid campaigns can begin generating enquiries soon after launch. Sustainable performance improves as data accumulates and campaigns, creative and conversion paths are refined. Organic search generally takes longer."],
-  ["Do we own our marketing accounts?", "Your advertising accounts, website, analytics and customer data should remain yours. We build around client-owned infrastructure and transparent reporting."],
-  ["How do we get started?", "The first step is a discovery conversation about your goals, market, current acquisition channels and opportunities. From there, a practical plan can be scoped."],
+const A = "https://www.explore.agency";
+const clients = [
+  ["Vester", "/figma/brands/vester.png"], ["GreenValley Flooring", "/figma/brands/greenvalley-flooring.png"],
+  ["Envision Improvements", "/figma/brands/envision-improvements.png"], ["Drobot", "/figma/brands/drobot.png"],
+  ["Bryer Roofing", "/figma/brands/bryer-roofing.png"], ["Kozak Group", "/figma/brands/kozak-group.png"],
+  ["New Toronto Group", "/figma/brands/new-toronto-group.png"], ["BlackStone Home Services", "/figma/brands/blackstone-home-services.png"],
+  ["Destiny Roofing", "/figma/brands/destiny-roofing.png"], ["Spectre Sealing", "/figma/brands/spectre-sealing.png"],
+  ["Abacus Furniture", "/figma/brands/abacus-furniture.png"], ["Nuova Stone", "/figma/brands/nuova-stone.png"],
+  ["PE Management Group", "/figma/brands/pe-management-group.png"], ["Drain Express", "/figma/brands/drain-express.png"],
 ];
 const caseStudies = [
-  ["GreenValley Flooring", "More qualified enquiries through a clearer conversion journey.", "33%", "Conversion lift"],
-  ["FCP Dermatology", "Improved lead efficiency while increasing conversion volume.", "52%", "More conversions"],
-  ["Dearborn West Dental", "A more efficient paid search programme for patient acquisition.", "71%", "Lower CPC"],
-  ["Automatic Masonry", "Stronger local visibility for high-intent search terms.", "#1", "Search positions"],
+  {name:"GreenValley Flooring",slug:"greenvalley-flooring",image:"greenvalley-flooring.jpg",result:"33%",detail:"More conversions in the first four months."},
+  {name:"FCP Dermatology",slug:"fcp-dermatology",image:"fcp-dermatology.jpg",result:"52%",detail:"Conversion growth with lower cost per conversion."},
+  {name:"Dearborn West Dental",slug:"dearborn-west-dental",image:"dearborn-west-dental.jpg",result:"71%",detail:"Lower cost per click in the first full month."},
+  {name:"Automatic Masonry",slug:"automatic-masonry",image:"automatic-masonry.jpg",result:"#1",detail:"Search positions for priority masonry terms."},
+  {name:"Abacus Furniture",slug:"abacus-furniture",image:"abacus-furniture.jpg",result:"450%",detail:"Higher Meta reach for custom wood tables."},
+  {name:"Stonebridge Tax Resolutions",slug:"stonebridge-tax-resolutions",image:"stonebridge-tax-resolutions-portrait.jpg",result:"6 → 1",detail:"Services organized into one consultation journey."},
+  {name:"Viguiliouk Law",slug:"viguiliouk-law",image:"viguiliouk-law.jpg",result:"UX",detail:"A client-centred website for a family law practice."},
 ];
 const articles = [
-  ["AI & AUTOMATION", "The missed-call problem: turning more enquiries into conversations", "DEC 11, 2026"],
-  ["PAID MEDIA", "What should a service business budget for Google Ads?", "DEC 10, 2026"],
-  ["LOCAL SEARCH", "Local service ads and the economics of a booked job", "DEC 09, 2026"],
+  {category:"AI Consulting",date:"December 11, 2026",title:"AI Receptionist for Service Businesses: What Happens to the Calls You Miss",slug:"ai-receptionist-for-service-businesses"},
+  {category:"Paid Media",date:"December 10, 2026",title:"How Much Do Google Ads Cost for a Service Business?",slug:"how-much-do-google-ads-cost"},
+  {category:"Paid Media",date:"December 9, 2026",title:"Google Local Service Ads: How They Work and What a Booked Job Really Costs",slug:"google-local-service-ads"},
+  {category:"SEO & AI SEO",date:"December 8, 2026",title:"Forecasting SEO Traffic Your CFO Will Accept: From Search Clicks to Booked Jobs",slug:"forecasting-seo-traffic"},
+];
+const faqs = [
+  ["Which industries do you actually specialize in?","Our deepest experience is in home services, healthcare and legal practices. We have developed repeatable approaches for the customer journeys, regulations and competitive dynamics common to these fields. Businesses in adjacent industries are welcome to reach out."],
+  ["What does Explore Agency actually do?","We manage connected customer-acquisition programmes across paid search and social, SEO and AI search, email, landing pages, local visibility and call tracking. The work connects first touch through to the booked job or consultation."],
+  ["How fast will we start seeing results?","Paid campaigns can begin producing enquiries soon after launch. Reliable optimization takes longer as conversion data builds and targeting, creative and follow-up are improved. Organic search follows a longer horizon."],
+  ["Are we locked into a long-term contract?","Engagements can be structured month to month or around a longer commitment. The right arrangement depends on the work involved, the runway needed and the commercial goals."],
+  ["What's the first step to working together?","It begins with a discovery conversation about your services, market, lead sources and current performance. A market and unit-economics review helps determine whether paid media, SEO or another investment is sensible."],
+  ["Who owns the accounts, data, and creatives?","Client accounts, websites, analytics, landing pages and creative assets should remain under the client's ownership. Access and operating arrangements are agreed as part of onboarding."],
+  ["Do you use AI in the work?","AI can support research, analysis, content workflows, creative exploration and reporting. Strategic decisions and client-facing work still need human review and accountability."],
 ];
 
-function Button({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return <a className={`button ${light ? "button-light" : ""}`} href="#contact">{children}<ArrowUpRight size={16}/></a>;
+function CTA({children="Book a discovery call",light=false}:{children?:React.ReactNode;light?:boolean}) {
+  return <a className={`button ${light?"button-light":""}`} href="/contact">{children}<ArrowUpRight size={16}/></a>;
+}
+function Eyebrow({children,dark=false}:{children:React.ReactNode;dark?:boolean}) {
+  return <div className={`eyebrow ${dark?"dark":""}`}><i/>{children}</div>;
+}
+function Logo({light=false}:{light?:boolean}) {
+  return <a href="/" className={`brand ${light?"brand-light":""}`} aria-label="Explore Agency home"><img src={A+"/figma/footer/logo-wordmark.svg"} alt="Explore Agency"/></a>;
+}
+function SectionTitle({tag,title,italic,description}:{tag:string;title:string;italic?:string;description?:string}) {
+  return <div className="section-head"><div><Eyebrow dark>{tag}</Eyebrow><h2>{title} {italic&&<em>{italic}</em>}</h2></div>{description&&<p>{description}</p>}</div>;
 }
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [showClients, setShowClients] = useState(false);
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  return (
-    <main>
-      <div className="announcement">Now welcoming new partnerships for Q1 2027 <span>·</span> <a href="#contact">Book a discovery call <ArrowUpRight size={12}/></a></div>
-      <header className="header">
-        <a href="#" className="brand" aria-label="Explore Agency home"><span className="brand-mark">e<span>.</span></span><span>explore<span className="brand-muted">agency</span></span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <div className="nav-group"><a href="#services">Services <ChevronDown size={13}/></a><div className="dropdown">{services.map(s=><a key={s} href="#services">{s}</a>)}</div></div>
-          <div className="nav-group"><a href="#industries">Industries <ChevronDown size={13}/></a><div className="dropdown">{industries.map(s=><a key={s} href="#industries">{s}</a>)}</div></div>
-          <a href="#work">Our Work</a><a href="#about">About</a><a href="#insights">Insights</a>
-          <Button>Let's talk</Button>
-        </nav>
-        <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
-      </header>
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [showClients,setShowClients]=useState(false);
+  const [faqOpen,setFaqOpen]=useState<number|null>(null);
+  const [service,setService]=useState("Paid Media");
+  const [email,setEmail]=useState("");
+  const [subscribed,setSubscribed]=useState(false);
+  const serviceContent:Record<string,{title:string;points:string[];image:string;metrics:[string,string,string,string,string,string]}> = {
+    "Paid Media":{title:"Turning ad spend into booked jobs.",points:["Daily campaign optimization","Track spend through to real booked jobs","Move budget toward the strongest campaigns","Show up when customers search for your services"],image:"/figma/tab-bars/paid-media.svg",metrics:["Revenue","$1.4M","+19% vs last quarter","Avg ROAS","3.75×","↑ from 2.53× baseline"]},
+    "Website":{title:"Websites built to turn visits into enquiries.",points:["Clear conversion paths across devices","Landing pages aligned with campaign intent","Fast, accessible and responsive experiences","Measure the actions that matter"],image:"/figma/tab-bars/website.svg",metrics:["Conversion","Optimized","Built around enquiries","Experience","Responsive","Designed for every screen"]},
+    "SEO & AI SEO":{title:"Be visible when customers are ready to choose.",points:["Technical and local search foundations","Content built around real customer intent","Structured data and search visibility","Prepare your brand for AI-powered discovery"],image:"/figma/tab-bars/seo.svg",metrics:["Visibility","Organic","Long-term growth","Search","Local + AI","Built for discovery"]},
+  };
+  const selected=serviceContent[service];
+  return <main id="top">
+    <div className="announcement">Now accepting for Q1, 2027 <span>·</span> <a href="/contact">Book a discovery call <ArrowUpRight size={12}/></a></div>
+    <header className="header">
+      <Logo/>
+      <nav className={menuOpen?"nav nav-open":"nav"}>
+        <div className="nav-group"><button>Services <ChevronDown size={13}/></button><div className="dropdown">{["Paid Media","Website","SEO & AI SEO","AI Consulting"].map((v,i)=><a key={v} href={i===3?"/services/ai-consulting":`/services/${["paid-media","website","seo-ai-seo"][i]}`}>{v}</a>)}</div></div>
+        <div className="nav-group"><button>Industries <ChevronDown size={13}/></button><div className="dropdown mega-dropdown"><b>Business types</b><a href="/industries/startups">Startups</a><a href="/industries/mid-market">Mid-Market</a><a href="/industries/small-business">Small Business</a><a href="/industries/enterprise">Enterprise</a><b>Home services</b><a href="/industries/kitchen-and-bath">Kitchen & Bath</a><a href="/industries/flooring">Flooring Companies</a><a href="/industries/roofing">Roofing Companies</a><a href="/industries/plumbing">Plumbing & Drain</a><a href="/industries/electrical">Electrical</a><b>Healthcare</b><a href="/industries/private-practices">Private Practices</a><a href="/industries/specialist-clinics">Specialist Clinics</a><a href="/industries/dental">Dental</a><a href="/industries/aesthetics">Aesthetics</a><a href="/industries/allied-health">Allied Health</a><b>Legal</b><a href="/industries/corporate-law">Corporate Law</a><a href="/industries/criminal-defence">Criminal Defence</a><a href="/industries/personal-injury">Personal Injury</a><a href="/industries/employment-law">Employment Law</a><a href="/industries/family-law">Family Law</a></div></div>
+        <a href="/about">Our Story</a><a href="/careers">Careers</a><a href="/partners">Tech Partners</a><a href="/contact">Contact</a>
+        <div className="nav-group"><button>Resources <ChevronDown size={13}/></button><div className="dropdown"><a href="/blog">Blogs</a><a href="/case-studies">Case Studies</a><a href="/faq">FAQs</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a></div></div>
+        <CTA/>
+      </nav>
+      <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
+    </header>
 
-      <section className="hero">
-        <div className="hero-grid"></div>
-        <div className="hero-copy">
-          <div className="eyebrow"><i/> PERFORMANCE-LED GROWTH PARTNER</div>
-          <h1>Growth, without<br/>the <em>guesswork.</em></h1>
-          <p className="hero-lede">A smarter way to attract customers, turn attention into action, and build sustainable growth — powered by strategy, data and execution.</p>
-          <div className="hero-actions"><Button>Book a discovery call</Button><a className="text-link" href="#work">Explore our work <ArrowUpRight size={15}/></a></div>
-          <div className="hero-proof"><div className="proof-avatars"><span>EA</span><span>GV</span><span>FC</span><span>+</span></div><div><strong>Built around measurable outcomes</strong><small>Strategy first. Performance always.</small></div></div>
-        </div>
-        <div className="hero-visual">
-          <div className="visual-orbit orbit-one"></div><div className="visual-orbit orbit-two"></div>
-          <div className="dashboard">
-            <div className="dash-top"><span><i/> LIVE PERFORMANCE</span><span>LAST 90 DAYS⌄</span></div>
-            <div className="dash-label">Revenue generated</div><div className="dash-number">$1,428,650 <b>↗ 19.4%</b></div>
-            <div className="chart"><div className="chart-y"><span>$400k</span><span>$300k</span><span>$200k</span><span>$100k</span></div><svg viewBox="0 0 520 190" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#a9e8c8" stopOpacity=".38"/><stop offset="100%" stopColor="#a9e8c8" stopOpacity="0"/></linearGradient></defs><path d="M0 160 C40 145 55 150 85 126 S140 130 170 105 S220 115 255 78 S310 93 345 60 S400 70 430 36 S485 42 520 12 L520 190 L0 190Z" fill="url(#fill)"/><path d="M0 160 C40 145 55 150 85 126 S140 130 170 105 S220 115 255 78 S310 93 345 60 S400 70 430 36 S485 42 520 12" fill="none" stroke="#a9e8c8" strokeWidth="3"/></svg></div>
-            <div className="chart-months"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span></div>
-            <div className="dash-bottom"><div><small>AVG. RETURN</small><strong>3.75×</strong><em>↑ from 2.5× baseline</em></div><div><small>AD INVESTMENT</small><strong>$373K</strong><em>Across 5 months</em></div></div>
-          </div>
-          <div className="float-card"><span className="float-icon"><Check size={17}/></span><div><strong>More than clicks.</strong><small>Real business outcomes.</small></div></div>
-          <div className="hero-stamp">STRATEGY<br/>× EXECUTION<br/>× GROWTH</div>
-        </div>
-        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line"></div><span>01 / 06</span></div>
-      </section>
+    <section className="hero">
+      <div className="hero-copy">
+        <Eyebrow>GROWTH STRATEGY · DATA · EXECUTION</Eyebrow>
+        <h1>Growth, without<br/>the <em>guesswork.</em></h1>
+        <p className="hero-lede">A better approach to customer acquisition, conversion, and growth, backed by strategy, data, and execution.</p>
+        <div className="hero-actions"><CTA>Discovery with Co-Founder</CTA><a className="text-link" href="/case-studies">See Our Work <ArrowUpRight size={15}/></a></div>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-visual-image"><img src={A+"/figma/tab-bars/paid-media.svg"} alt="Paid media campaign performance preview"/></div>
+        <div className="hero-visual-note"><span><Check size={15}/></span><div><b>From first click to booked job</b><small>Connected acquisition and conversion</small></div></div>
+      </div>
+      <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line"></div><span>01 / 06</span></div>
+    </section>
 
-      <section className="client-strip"><p>GROWTH PARTNERSHIPS BUILT ON TRUST</p><div className="logo-marquee"><div className="logo-track">{["VESTER","GREENVALLEY","ENVISION","DROBOT","BRYER","KOZAK GROUP","NEW TORONTO GROUP","VESTER","GREENVALLEY","ENVISION","DROBOT","BRYER","KOZAK GROUP"].map((n,i)=><span key={i}>{n}</span>)}</div></div></section>
+    <section className="client-strip"><p>TRUSTED BY AMBITIOUS TEAMS</p><div className="logo-marquee"><div className="logo-track">{[...clients.slice(0,7),...clients.slice(0,7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={A+src} alt={name}/></span>)}</div></div><div className="logo-marquee second"><div className="logo-track reverse">{[...clients.slice(7),...clients.slice(7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={A+src} alt={name}/></span>)}</div></div></section>
 
-      <section className="section services-section" id="services">
-        <div className="section-head"><div><div className="eyebrow dark"><i/> WHAT WE DO</div><h2>Make every part<br/>of growth <em>work harder.</em></h2></div><p>From the first impression to the final conversion, we connect the pieces that move your business forward.</p></div>
-        <div className="service-grid">
-          <article className="service-card service-dark"><div className="service-no">01 / PAID MEDIA</div><div className="service-art ad-art"><div className="ad-window"><div className="ad-window-top"><i/><i/><i/></div><div className="ad-big">$1.4M <small>revenue</small></div><div className="ad-bars"><i/><i/><i/><i/><i/><i/></div><div className="ad-caption">CAMPAIGN PERFORMANCE <span>+19.4%</span></div></div></div><h3>Turn ad spend into<br/>real opportunities.</h3><p>Campaign strategy and optimization focused on qualified leads, booked work and sustainable returns.</p><ul><li>Paid search & social</li><li>Campaign measurement</li><li>Continuous optimization</li></ul><a className="card-link" href="#contact">Explore paid media <ArrowUpRight size={16}/></a></article>
-          <article className="service-card service-green"><div className="service-no">02 / WEBSITE</div><div className="service-art web-art"><div className="browser"><div className="browser-top"><i/><i/><i/></div><div className="browser-content"><div className="browser-kicker">BUILT TO CONVERT</div><div className="browser-title">Make your<br/>next move.</div><div className="browser-button">GET STARTED ↗</div><div className="browser-blocks"><i/><i/><i/></div></div></div></div><h3>Your website should<br/>do more than look good.</h3><p>Fast, clear digital experiences that build confidence and turn visits into qualified enquiries.</p><ul><li>Website strategy & design</li><li>Landing pages</li><li>Conversion optimization</li></ul><a className="card-link" href="#contact">Explore websites <ArrowUpRight size={16}/></a></article>
-          <article className="service-card service-lilac"><div className="service-no">03 / SEO & AI SEARCH</div><div className="service-art seo-art"><div className="seo-circle">↗<span>01</span></div><div className="seo-tags"><b>SEARCH</b><b>DISCOVERY</b><b>AUTHORITY</b></div><div className="seo-wave"></div></div><h3>Be found where<br/>decisions begin.</h3><p>Build lasting visibility across search engines and the emerging AI discovery landscape.</p><ul><li>Technical & local SEO</li><li>Content strategy</li><li>AI search readiness</li></ul><a className="card-link" href="#contact">Explore SEO <ArrowUpRight size={16}/></a></article>
-        </div>
-      </section>
+    <section className="section services-section" id="services">
+      <SectionTitle tag="WHAT WE DO" title="Turning strategy into" italic="measurable growth." description="A connected approach to acquisition and conversion, built around the numbers that move your business forward."/>
+      <div className="service-tabs">{Object.keys(serviceContent).map(v=><button key={v} onClick={()=>setService(v)} className={service===v?"active":""}>{v}</button>)}</div>
+      <div className="service-feature">
+        <div className="service-feature-copy"><div className="service-index">0{Object.keys(serviceContent).indexOf(service)+1} / {service.toUpperCase()}</div><h3>{selected.title}</h3><ul>{selected.points.map(p=><li key={p}><Check size={15}/>{p}</li>)}</ul><a className="card-link" href={`/services/${service.toLowerCase().replaceAll(" ","-").replace("&-","")}`}>Learn More <ArrowUpRight size={16}/></a></div>
+        <div className="service-feature-visual"><img src={A+selected.image} alt={service+" visual"}/><div className="performance-card"><div><small>{selected.metrics[0]}</small><strong>{selected.metrics[1]}</strong><em>{selected.metrics[2]}</em></div><div><small>{selected.metrics[3]}</small><strong>{selected.metrics[4]}</strong><em>{selected.metrics[5]}</em></div></div></div>
+      </div>
+      <div className="service-ai"><span>ALSO AVAILABLE</span><b>AI Consulting</b><p>Practical AI systems for better response times, smarter operations and stronger customer experiences.</p><a href="/services/ai-consulting">Learn More <ArrowUpRight size={15}/></a></div>
+    </section>
 
-      <section className="dark-band" id="about"><div className="dark-band-inner"><div className="eyebrow"><i/> WHO WE PARTNER WITH</div><h2>Powering ambitious<br/>teams with <em>clarity.</em></h2><p>We partner with businesses that value thoughtful strategy, measurable performance and a team that takes ownership of the details.</p><div className="audience-pills"><span>STARTUPS</span><span>GROWING BUSINESSES</span><span>MID-MARKET</span><span>ENTERPRISE</span></div></div><div className="dark-band-orb"></div></section>
+    <section className="section clients-section">
+      <SectionTitle tag="OUR CLIENTS" title="Powering the world's" italic="best teams." description="From early-stage companies to established operators, we partner with teams focused on durable, measurable growth."/>
+      <div className="client-grid">{clients.slice(0,showClients?14:7).map(([name,src])=><div className="client-tile" key={name}><img src={A+src} alt={name}/></div>)}</div>
+      <button className="show-more" onClick={()=>setShowClients(!showClients)}>{showClients?"Show Fewer Clients":"Show More Clients"} {showClients?<Minus size={15}/>:<Plus size={15}/>}</button>
+    </section>
 
-      <section className="section industries" id="industries"><div className="section-head"><div><div className="eyebrow dark"><i/> INDUSTRY EXPERIENCE</div><h2>Built for businesses<br/>where <em>every lead counts.</em></h2></div><p>Deep context matters. We bring practical marketing systems to complex, competitive service categories.</p></div><div className="industry-grid"><a href="#contact" className="industry-card"><div className="industry-image home-img"><span>01</span></div><div><h3>Home services</h3><p>From the first search to a booked job, make local demand work harder.</p><b>Explore industry <ArrowUpRight size={16}/></b></div></a><a href="#contact" className="industry-card"><div className="industry-image health-img"><span>02</span></div><div><h3>Healthcare</h3><p>Build trust, improve patient acquisition and make every enquiry count.</p><b>Explore industry <ArrowUpRight size={16}/></b></div></a><a href="#contact" className="industry-card"><div className="industry-image legal-img"><span>03</span></div><div><h3>Legal</h3><p>Connect high-intent demand with a more considered client journey.</p><b>Explore industry <ArrowUpRight size={16}/></b></div></a></div></section>
+    <section className="section industries" id="industries">
+      <SectionTitle tag="WHO WE HELP" title="Built for industries where" italic="performance matters." description="Specialized marketing systems for service businesses operating in competitive, high-consideration markets."/>
+      <div className="industry-grid">
+        <a href="/industries/home-services" className="industry-card"><img src={A+"/figma/services/home-services.jpg"} alt="Home services"/><div><span>01 / HOME SERVICES</span><h3>Home Services</h3><p>Acquisition, landing pages, call tracking and follow-up designed to turn local demand into booked jobs.</p><b>Learn More <ArrowUpRight size={16}/></b></div></a>
+        <a href="/industries/healthcare" className="industry-card"><img src={A+"/figma/services/healthcare.jpg"} alt="Healthcare"/><div><span>02 / HEALTHCARE</span><h3>Healthcare</h3><p>Patient acquisition and reporting approaches designed around trust, privacy and better intake quality.</p><b>Learn More <ArrowUpRight size={16}/></b></div></a>
+        <a href="/industries/legal" className="industry-card"><img src={A+"/figma/services/legal.jpg"} alt="Legal"/><div><span>03 / LEGAL</span><h3>Legal</h3><p>Connect high-intent enquiries with stronger intake, tracking and matter qualification.</p><b>Learn More <ArrowUpRight size={16}/></b></div></a>
+      </div>
+    </section>
 
-      <section className="snapshot"><div className="snapshot-copy"><div className="eyebrow"><i/> YOUR NEXT CHAPTER</div><h2>See what growth<br/>could look like <em>for you.</em></h2><p>A focused conversation to understand your goals, uncover opportunities and map out what to improve next.</p><Button light>Book a discovery call</Button><small>No pressure. Just a useful conversation.</small></div><div className="snapshot-panel"><div className="snapshot-top"><span>GROWTH CLARITY SNAPSHOT</span><span>YOUR BUSINESS / 2027</span></div><h3>Opportunity overview</h3><p>Potential areas to unlock meaningful progress.</p>{[["Acquisition performance","Opportunity identified"],["Website conversion","Room to improve"],["Lead quality","Strong potential"],["Measurement & tracking","Review recommended"],["Next steps","Clear direction"]].map(([a,b],i)=><div className="snapshot-row" key={a}><span className="snapshot-check"><Check size={14}/></span><span>{a}</span><b>{b}</b></div>)}</div></section>
+    <section className="snapshot"><div className="snapshot-copy"><Eyebrow>YOUR NEXT STAGE OF GROWTH</Eyebrow><h2>See what growth<br/>could look like <em>for you.</em></h2><p>Use a discovery conversation to review your current marketing, understand where leads are being lost and identify practical improvements across acquisition and operations.</p><CTA light>Book a Discovery Call</CTA><small>Leave with a clearer view of what to improve next.</small></div><div className="snapshot-panel"><div className="snapshot-top"><span>GROWTH CLARITY SNAPSHOT</span><span>OPPORTUNITY REVIEW</span></div><h3>Growth Clarity Snapshot</h3><p>A practical first look at the areas that shape performance.</p>{[["Ads Performance","Opportunity Found"],["Website Conversion","Needs Improvement"],["Lead Quality","Strong Potential"],["Tracking","Gaps Found"],["Next Steps","Clear Direction"]].map(([a,b])=><div className="snapshot-row" key={a}><span className="snapshot-check"><Check size={14}/></span><span>{a}</span><b>{b}</b></div>)}</div></section>
 
-      <section className="section work-section" id="work"><div className="section-head"><div><div className="eyebrow dark"><i/> SELECTED WORK</div><h2>Progress you can<br/><em>put a number on.</em></h2></div><p>Every business is different. The common thread is a clear plan, close execution and results that matter.</p></div><div className="case-grid">{caseStudies.map((c,i)=><a href="#contact" className="case-card" key={c[0]}><div className={`case-image case-${i+1}`}><span>EXPLORE / CASE {String(i+1).padStart(2,"0")}</span><div className="case-graphic">{i===0?"G":i===1?"F":i===2?"D":"A"}</div><div className="case-arrow"><ArrowUpRight/></div></div><div className="case-meta"><span>{c[0]}</span><span>0{i+1}</span></div><h3>{c[1]}</h3><div className="case-result"><strong>{c[2]}</strong><span>{c[3]}</span></div></a>)}</div><div className="center-action"><Button>Discuss your goals</Button></div></section>
+    <section className="section work-section" id="work">
+      <SectionTitle tag="CASE STUDIES" title="Built to create" italic="measurable momentum." description="A selection of client work across home services, healthcare and professional services."/>
+      <div className="case-grid">{caseStudies.map((c,i)=><a href={`/case-studies/${c.slug}`} className="case-card" key={c.slug}><div className="case-image"><img src={A+`/figma/case-studies/${c.image}`} alt={c.name}/><span>0{i+1}</span><i><ArrowUpRight size={18}/></i></div><div className="case-meta"><span>{c.name}</span><span>CASE STUDY</span></div><div className="case-result"><strong>{c.result}</strong><p>{c.detail}</p></div><b className="case-link">View Case Study <ArrowUpRight size={15}/></b></a>)}</div>
+      <div className="center-action"><CTA>See All Case Studies</CTA></div>
+    </section>
 
-      <section className="metrics" id="metrics"><div className="eyebrow"><i/> THE BIG PICTURE</div><h2>Practical growth<br/><em>infrastructure.</em></h2><p>Good marketing is more than a campaign. It is a system you can understand, measure and improve.</p><div className="metric-grid"><div><strong>2019</strong><span>Established</span></div><div><strong>12<span>+</span></strong><span>Industry awards</span></div><div><strong>$100M</strong><span>Client revenue generated</span></div><div><strong>50<span>+</span></strong><span>Client partnerships</span></div></div></section>
+    <section className="metrics"><Eyebrow>EXPLORE AGENCY AT A GLANCE</Eyebrow><h2>Practical growth<br/><em>infrastructure.</em></h2><p>We work alongside clients to build systems that can be measured, improved and scaled.</p><div className="metric-grid"><div><strong>2019</strong><span>Established Since</span></div><div><strong>12+</strong><span>Awards Won</span></div><div><strong>$100M</strong><span>Client Generated Revenue</span></div><div><strong>50+</strong><span>Clients</span></div></div></section>
 
-      <section className="section partner-section"><div className="section-head"><div><div className="eyebrow dark"><i/> HOW WE WORK</div><h2>Better systems.<br/><em>Better outcomes.</em></h2></div><p>We combine clear strategy, accountable execution and connected technology to help teams move with confidence.</p></div><div className="principles">{["Tailored onboarding","Daily optimization","Connected systems","Faster lead response","Clear revenue tracking","Partner-level support","Strategy before spend"].map((p,i)=><div className="principle" key={p}><span>0{i+1}</span><b>{p}</b><ArrowUpRight size={16}/></div>)}</div><div className="platforms"><span>GOOGLE ADS</span><span>DigitalOcean</span><span>WhatConverts</span><span>Microsoft</span><span>META BUSINESS</span></div></section>
+    <section className="section partner-section"><SectionTitle tag="OUR APPROACH" title="Growth works better" italic="with the right partner." description="Strategy, execution, tracking and AI-supported optimization work together to make performance more visible and actionable."/><div className="principles">{["Tailored Onboarding","Daily Optimization","Complete Integration","Speed to Lead Systems","Clear Revenue Tracking","Partner Level Support","Strategy Before Spend"].map((p,i)=><div className="principle" key={p}><span>0{i+1}</span><b>{p}</b><ArrowUpRight size={16}/></div>)}</div><div className="partner-logos"><span>GOOGLE ADS PARTNER</span><span>DigitalOcean</span><span>WhatConverts</span><span>Microsoft</span><span>META ADS PARTNER</span></div><div className="center-action"><CTA>Become a Partner</CTA></div></section>
 
-      <section className="section insights" id="insights"><div className="section-head"><div><div className="eyebrow dark"><i/> IDEAS & PERSPECTIVES</div><h2>Latest from<br/><em>the agency.</em></h2></div><a href="#contact" className="text-link">All insights <ArrowUpRight size={16}/></a></div><div className="article-grid">{articles.map((a,i)=><a className="article-card" href="#contact" key={a[1]}><div className={`article-image article-${i+1}`}><span>{a[0]}</span><b>{["AI","ADS","LOCAL"][i]}</b><ArrowUpRight size={18}/></div><div className="article-date">{a[2]} <span>· 5 MIN READ</span></div><h3>{a[1]}</h3><span className="read-link">Read article <ArrowUpRight size={15}/></span></a>)}</div></section>
+    <section className="section insights" id="insights"><SectionTitle tag="ARTICLES" title="Latest from" italic="Explore Agency." description="Ideas and practical guidance on marketing, technology and building better growth systems."/><div className="article-grid">{articles.map((a,i)=><a className="article-card" href={`/blog/${a.slug}`} key={a.slug}><div className={`article-image article-${i+1}`}><span>{a.category}</span><b>{["AI","ADS","LOCAL","SEO"][i]}</b><ArrowUpRight size={18}/></div><div className="article-date">{a.date}</div><h3>{a.title}</h3><span className="read-link">Read article <ArrowUpRight size={15}/></span></a>)}</div><div className="center-action"><a className="text-link" href="/blog">View All Articles <ArrowUpRight size={15}/></a></div></section>
 
-      <section className="faq-section"><div className="faq-intro"><div className="eyebrow"><i/> GOOD TO KNOW</div><h2>Common questions.<br/><em>Clear answers.</em></h2><p>Want to talk through something more specific? We're happy to help.</p><Button light>Talk to our team</Button></div><div className="faq-list">{questions.map(([q,a],i)=><div className={openFaq===i?"faq-item faq-active":"faq-item"} key={q}><button onClick={()=>setOpenFaq(openFaq===i?null:i)}><span>0{i+1}</span><b>{q}</b><ChevronDown size={18}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></section>
+    <section className="faq-section" id="faq"><div className="faq-intro"><Eyebrow>FAQ</Eyebrow><h2>Common questions,<br/><em>clear answers.</em></h2><p>Need more detail about working together? Start with a conversation and we'll point you in the right direction.</p><CTA light>Contact Us</CTA></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={faqOpen===i?"faq-item faq-active":"faq-item"} key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i}><span>0{i+1}</span><b>{q}</b>{faqOpen===i?<Minus size={17}/>:<Plus size={17}/>}</button>{faqOpen===i&&<p>{a}</p>}</div>)}</div></section>
 
-      <section className="contact-cta" id="contact"><div className="eyebrow"><i/> LET'S BUILD WHAT'S NEXT</div><h2>Ready to make<br/>growth <em>make sense?</em></h2><p>Tell us where you want to go. We'll help you figure out what it takes to get there.</p><Button light>Start a conversation</Button><div className="cta-ring"></div></section>
+    <section className="contact-cta"><Eyebrow dark>LET'S TALK</Eyebrow><h2>Ready to make<br/>growth <em>make sense?</em></h2><p>Tell us what you are working toward. We'll help identify the next practical step.</p><CTA light>Contact Us</CTA></section>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><a href="#" className="brand brand-light"><span className="brand-mark">e<span>.</span></span><span>explore<span className="brand-muted">agency</span></span></a><p>Strategy, creativity and performance for businesses ready to move forward.</p><a href="mailto:hello@explore.agency">hello@explore.agency <ArrowUpRight size={14}/></a></div><div className="footer-col"><b>EXPLORE</b><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Case studies</a><a href="#about">Our story</a><a href="#contact">Contact</a></div><div className="footer-col"><b>WHAT WE DO</b>{services.map(s=><a href="#services" key={s}>{s}</a>)}</div><div className="footer-col"><b>RESOURCES</b><a href="#insights">Articles</a><a href="#work">Case studies</a><a href="#faq">FAQs</a><a href="#contact">Get in touch</a></div><div className="newsletter"><b>GOOD IDEAS, OCCASIONALLY.</b><p>Notes on marketing, technology and building better businesses.</p><form onSubmit={e=>{e.preventDefault();setSubmitted(true)}}><input type="email" placeholder="Your email address" value={email} onChange={e=>setEmail(e.target.value)} required/><button aria-label="Subscribe"><ArrowUpRight size={18}/></button></form>{submitted&&<small className="success">Thanks — your email is ready for our newsletter list.</small>}</div></div><div className="footer-bottom"><span>© 2026 Explore Agency. All rights reserved.</span><div><a href="#contact">Privacy</a><a href="#contact">Terms</a><a href="#top">Back to top ↑</a></div><span>BUILT FOR WHAT'S NEXT.</span></div></footer>
-    </main>
-  );
+    <footer className="footer"><div className="footer-main"><div className="footer-brand"><Logo light/><p>Strategy, systems and execution for businesses ready to grow with clarity.</p><a href="/contact">Contact Us <ArrowUpRight size={14}/></a></div><div className="footer-col"><b>INDUSTRIES</b><a href="/industries/home-services">Home Services</a><a href="/industries/healthcare">Healthcare</a><a href="/industries/legal">Legal</a><a href="/industries/startups">Startups</a><a href="/industries/enterprise">Enterprise</a></div><div className="footer-col"><b>SERVICES</b><a href="/services/paid-media">Paid Media</a><a href="/services/website">Website</a><a href="/services/seo-ai-seo">SEO & AI SEO</a><a href="/services/ai-consulting">AI Consulting</a></div><div className="footer-col"><b>EXPLORE</b><a href="/about">Our Story</a><a href="/careers">Careers</a><a href="/partners">Tech Partners</a><a href="/blog">Blogs</a><a href="/case-studies">Case Studies</a><a href="/faq">FAQs</a></div><div className="newsletter"><b>STAY IN THE KNOW</b><p>Occasional updates on growth, marketing and technology.</p><form onSubmit={async e=>{e.preventDefault();const r=await fetch("/api/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});if(r.ok)setSubscribed(true)}}><input type="email" placeholder="Enter your email" value={email} onChange={e=>setEmail(e.target.value)} required/><button aria-label="Subscribe"><ArrowUpRight size={18}/></button></form>{subscribed&&<small className="success">You're on the list.</small>}</div></div><div className="footer-bottom"><span>© 2026 Explore Agency. All rights reserved.</span><div><a href="/privacy-policy">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="#top">Back to top ↑</a></div><span>BUILT FOR WHAT'S NEXT.</span></div></footer>
+  </main>;
 }
