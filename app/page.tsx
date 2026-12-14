@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, ChevronDown, Check, Plus, Minus } from "lucide-react";\nimport Link from "next/link";
+import { ArrowUpRight, Menu, X, ChevronDown, Check, Plus, Minus } from "lucide-react";
+import Link from "next/link";
 
 const A = "https://www.explore.agency";
 const clients = [
