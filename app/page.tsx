@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ArrowUpRight, Menu, X, ChevronDown, Check, Plus, Minus } from "lucide-react";
 import Link from "next/link";
 
-const A = "https://www.explore.agency";
 const clients = [
  ["Vester", "/figma/brands/vester.png"], ["GreenValley Flooring", "/figma/brands/greenvalley-flooring.png"],
  ["Envision Improvements", "/figma/brands/envision-improvements.png"], ["Drobot", "/figma/brands/drobot.png"],
@@ -94,7 +93,7 @@ export default function Home() {
       <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line"></div><span>01 / 06</span></div>
     </section>
 
-    <section className="client-strip"><p>TRUSTED BY AMBITIOUS TEAMS</p><div className="logo-marquee"><div className="logo-track">{[...clients.slice(0,7),...clients.slice(0,7)].map(([name,src],i)=><span className="client-logo" key={name+i}><span className="client-wordmark">{name}</span></span>)}</div></div><div className="logo-marquee second"><div className="logo-track reverse">{[...clients.slice(7),...clients.slice(7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={A+src} alt={name}/></span>)}</div></div></section>
+    <section className="client-strip"><p>TRUSTED BY AMBITIOUS TEAMS</p><div className="logo-marquee"><div className="logo-track">{[...clients.slice(0,7),...clients.slice(0,7)].map(([name,src],i)=><span className="client-logo" key={name+i}><span className="client-wordmark">{name}</span></span>)}</div></div><div className="logo-marquee second"><div className="logo-track reverse">{[...clients.slice(7),...clients.slice(7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={src} alt={name}/></span>)}</div></div></section>
 
     <section className="section services-section" id="services">
       <SectionTitle tag="WHAT WE DO" title="Turning strategy into" italic="measurable growth." description="A connected approach to acquisition and conversion, built around the numbers that move your business forward."/>
