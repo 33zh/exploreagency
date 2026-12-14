@@ -308,3 +308,27 @@
 .article-detail-body ul{padding-left:20px}
 .article-detail-body .article-lede{font-size:17px;line-height:1.8;color:#29362e}
 .article-detail-body .button{margin-top:24px}
+
+
+/* Recreated brand and editorial artwork; avoids dependencies on unavailable /figma assets. */
+.brand-wordmark{display:flex;align-items:center;gap:7px;font:800 17px Manrope,sans-serif;letter-spacing:-1px;color:#19372b}
+.brand-wordmark span{font-weight:500;color:#748078}
+.client-wordmark{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;text-align:center;font:700 13px Manrope,sans-serif;letter-spacing:-.035em;color:#33483c}
+.service-artwork{position:relative;min-height:420px;width:100%;height:100%;overflow:hidden;padding:38px;background:radial-gradient(circle at 72% 24%,#d3e9d9 0,transparent 34%),linear-gradient(135deg,#172e25,#304d3e);color:#eff8f1;display:flex;flex-direction:column;justify-content:flex-end}
+.service-artwork:before,.service-artwork:after{content:"";position:absolute;border:1px solid #c5e7d144;border-radius:50%;width:360px;height:360px;right:-75px;top:-100px}
+.service-artwork:after{width:260px;height:260px;right:-25px;top:-50px;border-style:dashed}
+.service-artwork>span{position:absolute;top:30px;left:34px;font-size:9px;letter-spacing:.2em;color:#b8e7ce}
+.service-artwork>b{font:700 clamp(42px,5vw,70px) Manrope,sans-serif;letter-spacing:-.07em;position:relative;z-index:1}
+.service-artwork>small{font-size:11px;color:#c4d9ca;position:relative;z-index:1}
+.artwork-chart{height:130px;display:flex;align-items:flex-end;gap:12px;margin-bottom:25px;position:relative;z-index:1}
+.artwork-chart i{display:block;flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#b8e7ce,#7ab795);height:38%}
+.artwork-chart i:nth-child(2){height:55%}.artwork-chart i:nth-child(3){height:47%}.artwork-chart i:nth-child(4){height:72%}.artwork-chart i:nth-child(5){height:63%}.artwork-chart i:nth-child(6){height:86%}.artwork-chart i:nth-child(7){height:100%}
+.industry-art{height:100%;min-height:290px;position:absolute;inset:0;background:linear-gradient(135deg,#c9d9cd,#748d7b)}
+.industry-art:after{content:"";position:absolute;inset:18%;border:1px solid #fff8;transform:rotate(-8deg);background:linear-gradient(145deg,#ffffff35,#19372b22);box-shadow:20px 22px 0 #19372b12}
+.home-art{background:linear-gradient(135deg,#d8d4c8,#84998a 55%,#314d40)}
+.health-art{background:linear-gradient(135deg,#dce6e1,#91b3a2 55%,#476e5b)}
+.legal-art{background:linear-gradient(135deg,#d8d8d0,#9da99c 55%,#354c40)}
+.industry-card{position:relative;overflow:hidden}
+.industry-card>div:not(.industry-art){position:relative;z-index:1}
+.case-image img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.service-artwork{min-height:300px;padding:26px}.service-artwork>span{top:22px;left:24px}.artwork-chart{height:95px}.industry-art{min-height:220px}}
