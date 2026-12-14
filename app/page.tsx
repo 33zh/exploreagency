@@ -23,10 +23,10 @@ const caseStudies = [
   {name:"Viguiliouk Law",slug:"viguiliouk-law",image:"viguiliouk-law.jpg",result:"UX",detail:"A client-centred website for a family law practice."},
 ];
 const articles = [
-  {category:"AI Consulting",date:"December 11, 2026",title:"AI Receptionist for Service Businesses: What Happens to the Calls You Miss",slug:"ai-receptionist-for-service-businesses"},
-  {category:"Paid Media",date:"December 10, 2026",title:"How Much Do Google Ads Cost for a Service Business?",slug:"how-much-do-google-ads-cost"},
-  {category:"Paid Media",date:"December 9, 2026",title:"Google Local Service Ads: How They Work and What a Booked Job Really Costs",slug:"google-local-service-ads"},
-  {category:"SEO & AI SEO",date:"December 8, 2026",title:"Forecasting SEO Traffic Your CFO Will Accept: From Search Clicks to Booked Jobs",slug:"forecasting-seo-traffic"},
+  {category:"Paid Media",date:"November 9, 2026",title:"Facebook and Instagram Ads for Contractors: How to Turn Leads Into Booked Jobs",slug:"facebook-instagram-ads-contractors"},
+  {category:"SEO & AI SEO",date:"November 8, 2026",title:"Local SEO for Contractors: The System That Turns Searches Into Booked Jobs",slug:"local-seo-contractors"},
+  {category:"Website",date:"November 7, 2026",title:"What Makes a Flooring Website Actually Book Jobs",slug:"flooring-website-book-jobs"},
+  {category:"Paid Media",date:"November 6, 2026",title:"Flooring Leads: How to Get Booked Measures, Not Price Shoppers",slug:"flooring-leads-booked-measures"}
 ];
 const faqs = [
   ["Which industries do you actually specialize in?","Our core focus is on service businesses, particularly home services (roofing, HVAC, plumbing, renovation, landscaping, waterproofing), healthcare (dental, aesthetics, specialist clinics, allied health), and legal (personal injury, criminal defence, family law, employment law). These are the industries where we've built the most playbooks, benchmarks, and repeatable systems. If you're outside these industries, reach out. We'll let you know if we're the right fit."],
