@@ -107,7 +107,7 @@ export default function Home() {
 
     <section className="section clients-section">
       <SectionTitle tag="OUR CLIENTS" title="Powering the world's" italic="best teams." description="From startups to public companies, we partner with teams who care about real, sustainable growth."/>
-      <div className="client-grid">{clients.slice(0,showClients?14:7).map(([name,src])=><div className="client-tile" key={name}><img src={A+src} alt={name}/></div>)}</div>
+      <div className="client-grid">{clients.slice(0,showClients?14:7).map(([name,src])=><div className="client-tile" key={name}><img src={src} alt={name}/></div>)}</div>
       <button className="show-more" onClick={()=>setShowClients(!showClients)}>{showClients?"Show Fewer Clients":"Show More Clients"} {showClients?<Minus size={15}/>:<Plus size={15}/>}</button>
     </section>
 
