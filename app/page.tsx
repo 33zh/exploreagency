@@ -15,13 +15,13 @@ const clients = [
  ["PE Management Group", "/figma/brands/pe-management-group.png"], ["Drain Express", "/figma/brands/drain-express.png"],
 ];
 const caseStudies = [
-  {name:"GreenValley Flooring",slug:"greenvalley-flooring",image:"greenvalley-flooring.jpg",result:"33%",detail:"More conversions in the first four months."},
-  {name:"FCP Dermatology",slug:"fcp-dermatology",image:"fcp-dermatology.jpg",result:"52%",detail:"Conversion growth with lower cost per conversion."},
-  {name:"Dearborn West Dental",slug:"dearborn-west-dental",image:"dearborn-west-dental.jpg",result:"71%",detail:"Lower cost per click in the first full month."},
-  {name:"Automatic Masonry",slug:"automatic-masonry",image:"automatic-masonry.jpg",result:"#1",detail:"Search positions for priority masonry terms."},
-  {name:"Abacus Furniture",slug:"abacus-furniture",image:"abacus-furniture.jpg",result:"450%",detail:"Higher Meta reach for custom wood tables."},
-  {name:"Stonebridge Tax Resolutions",slug:"stonebridge-tax-resolutions",image:"stonebridge-tax-resolutions-portrait.jpg",result:"6 → 1",detail:"Services organized into one consultation journey."},
-  {name:"Viguiliouk Law",slug:"viguiliouk-law",image:"viguiliouk-law.jpg",result:"UX",detail:"A client-centred website for a family law practice."},
+  {name:"GreenValley Flooring",slug:"greenvalley-flooring",image:"https://cdn.sanity.io/images/osbx04ly/production/db92aac7d13a9e936595a314654a3fd642c7d90b-1472x800.jpg?fit=crop&h=400&w=736",result:"33%",detail:"More conversions in the first four months."},
+  {name:"FCP Dermatology",slug:"fcp-dermatology",image:"https://cdn.sanity.io/images/osbx04ly/production/e8e8b06711d34b51e269949803c8cc6821e02374-1174x1446.jpg?fit=crop&h=400&rect=0%2C404%2C1174%2C638&w=736",result:"52%",detail:"Conversion growth with lower cost per conversion."},
+  {name:"Dearborn West Dental",slug:"dearborn-west-dental",image:"https://cdn.sanity.io/images/osbx04ly/production/c2b9f031f462365d8692c300d301d8058bf04f2a-752x1344.jpg?fit=crop&h=400&rect=0%2C468%2C752%2C409&w=736",result:"71%",detail:"Lower cost per click in the first full month."},
+  {name:"Automatic Masonry",slug:"automatic-masonry",image:"https://cdn.sanity.io/images/osbx04ly/production/6d0ec5590fced269919c5073b63413bd318d325e-430x606.jpg?fit=crop&h=400&rect=0%2C186%2C430%2C234&w=736",result:"#1",detail:"Search positions for priority masonry terms."},
+  {name:"Abacus Furniture",slug:"abacus-furniture",image:"https://cdn.sanity.io/images/osbx04ly/production/36a5ad66fd8eaf6e0f1815ddb5fa9a4ad8536b60-640x896.jpg?fit=crop&h=400&rect=0%2C274%2C640%2C348&w=736",result:"450%",detail:"Higher Meta reach for custom wood tables."},
+  {name:"Stonebridge Tax Resolutions",slug:"stonebridge-tax-resolutions",image:"https://cdn.sanity.io/images/osbx04ly/production/77ae2982322ff673f3a396deafda77679b1872f4-1472x800.jpg?fit=crop&h=400&w=736",result:"6 → 1",detail:"Services organized into one consultation journey."},
+  {name:"Viguiliouk Law",slug:"viguiliouk-law",image:"https://cdn.sanity.io/images/osbx04ly/production/543e50ee95e190c89abae0d994e9b01c7b02fc25-430x606.jpg?fit=crop&h=400&rect=0%2C186%2C430%2C234&w=736",result:"UX",detail:"A client-centred website for a family law practice."},
 ];
 const articles = [
   {category:"AI Consulting",date:"December 11, 2026",title:"AI Receptionist for Service Businesses: What Happens to the Calls You Miss",slug:"ai-receptionist-for-service-businesses",image:"https://cdn.sanity.io/images/osbx04ly/production/1adb710edb2ba2d50f58322b2624a9d66843152b-2752x1536.webp?fit=crop&h=520&rect=147%2C0%2C2458%2C1536&w=832",alt:"AI receptionist for service businesses"},
@@ -46,7 +46,7 @@ function Eyebrow({children,dark=false}:{children:React.ReactNode;dark?:boolean})
   return <div className={`eyebrow ${dark?"dark":""}`}><i/>{children}</div>;
 }
 function Logo({light=false}:{light?:boolean}) {
-  return <Link href="/" className={`brand ${light?"brand-light":""}`} aria-label="Explore Agency home"><img src={A+"/figma/footer/logo-wordmark.svg"} alt="Explore Agency"/></Link>;
+  return <Link href="/" className={`brand ${light?"brand-light":""}`} aria-label="Explore Agency home"><span className="brand-wordmark">EXPLORE<span>AGENCY</span></span></Link>;
 }
 function SectionTitle({tag,title,italic,description}:{tag:string;title:string;italic?:string;description?:string}) {
   return <div className="section-head"><div><Eyebrow dark>{tag}</Eyebrow><h2>{title} {italic&&<em>{italic}</em>}</h2></div>{description&&<p>{description}</p>}</div>;
@@ -94,14 +94,14 @@ export default function Home() {
       <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line"></div><span>01 / 06</span></div>
     </section>
 
-    <section className="client-strip"><p>TRUSTED BY AMBITIOUS TEAMS</p><div className="logo-marquee"><div className="logo-track">{[...clients.slice(0,7),...clients.slice(0,7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={A+src} alt={name}/></span>)}</div></div><div className="logo-marquee second"><div className="logo-track reverse">{[...clients.slice(7),...clients.slice(7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={A+src} alt={name}/></span>)}</div></div></section>
+    <section className="client-strip"><p>TRUSTED BY AMBITIOUS TEAMS</p><div className="logo-marquee"><div className="logo-track">{[...clients.slice(0,7),...clients.slice(0,7)].map(([name,src],i)=><span className="client-logo" key={name+i}><span className="client-wordmark">{name}</span></span>)}</div></div><div className="logo-marquee second"><div className="logo-track reverse">{[...clients.slice(7),...clients.slice(7)].map(([name,src],i)=><span className="client-logo" key={name+i}><img src={A+src} alt={name}/></span>)}</div></div></section>
 
     <section className="section services-section" id="services">
       <SectionTitle tag="WHAT WE DO" title="Turning strategy into" italic="measurable growth." description="A connected approach to acquisition and conversion, built around the numbers that move your business forward."/>
       <div className="service-tabs">{Object.keys(serviceContent).map(v=><button key={v} onClick={()=>setService(v)} className={service===v?"active":""}>{v}</button>)}</div>
       <div className="service-feature">
         <div className="service-feature-copy"><div className="service-index">0{Object.keys(serviceContent).indexOf(service)+1} / {service.toUpperCase()}</div><h3>{selected.title}</h3><ul>{selected.points.map(p=><li key={p}><Check size={15}/>{p}</li>)}</ul><Link className="card-link" href={service==="Paid Media"?"/solutions/paid-media":service==="Website"?"/solutions/website":"/solutions/seo"}>Learn More <ArrowUpRight size={16}/></Link></div>
-        <div className="service-feature-visual"><img src={A+selected.image} alt={service+" visual"}/><div className="performance-card"><div><small>{selected.metrics[0]}</small><strong>{selected.metrics[1]}</strong><em>{selected.metrics[2]}</em></div><div><small>{selected.metrics[3]}</small><strong>{selected.metrics[4]}</strong><em>{selected.metrics[5]}</em></div></div></div>
+        <div className="service-feature-visual"><div className="service-artwork" aria-label={service+" performance illustration"}><span>EXPLORE / PERFORMANCE</span><div className="artwork-chart"><i/><i/><i/><i/><i/><i/><i/></div><b>{selected.metrics[1]}</b><small>{selected.metrics[0]} · {selected.metrics[2]}</small></div><div className="performance-card"><div><small>{selected.metrics[0]}</small><strong>{selected.metrics[1]}</strong><em>{selected.metrics[2]}</em></div><div><small>{selected.metrics[3]}</small><strong>{selected.metrics[4]}</strong><em>{selected.metrics[5]}</em></div></div></div>
       </div>
       <div className="service-ai"><span>ALSO AVAILABLE</span><b>AI Consulting</b><p>Practical AI systems for better response times, smarter operations and stronger customer experiences.</p><Link href="/solutions/ai-consulting">Learn More <ArrowUpRight size={15}/></Link></div>
     </section>
@@ -115,9 +115,9 @@ export default function Home() {
     <section className="section industries" id="industries">
       <SectionTitle tag="WHO WE HELP" title="Built for industries where" italic="performance matters." description="Specialized marketing systems for service businesses operating in competitive, high-consideration markets."/>
       <div className="industry-grid">
-        <Link href="/industries/home-services" className="industry-card"><img src={A+"/figma/services/home-services.jpg"} alt="Home services"/><div><span>01 / HOME SERVICES</span><h3>Home Services</h3><p>Paid media, landing pages, call tracking, and follow-up systems built to turn local demand into booked jobs.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
-        <Link href="/industries/healthcare" className="industry-card"><img src={A+"/figma/services/healthcare.jpg"} alt="Healthcare"/><div><span>02 / HEALTHCARE</span><h3>Healthcare</h3><p>HIPAA-aware campaigns, patient funnels, and reporting systems designed to attract the right inquiries and improve intake quality.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
-        <Link href="/industries/legal" className="industry-card"><img src={A+"/figma/services/legal.jpg"} alt="Legal"/><div><span>03 / LEGAL</span><h3>Legal</h3><p>Marketing systems for law firms that connect high-intent traffic with better intake, tracking, and case qualification.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
+        <Link href="/industries/home-services" className="industry-card"><div className="industry-art home-art" aria-hidden="true"/><div><span>01 / HOME SERVICES</span><h3>Home Services</h3><p>Paid media, landing pages, call tracking, and follow-up systems built to turn local demand into booked jobs.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
+        <Link href="/industries/healthcare" className="industry-card"><div className="industry-art health-art" aria-hidden="true"/><div><span>02 / HEALTHCARE</span><h3>Healthcare</h3><p>HIPAA-aware campaigns, patient funnels, and reporting systems designed to attract the right inquiries and improve intake quality.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
+        <Link href="/industries/legal" className="industry-card"><div className="industry-art legal-art" aria-hidden="true"/><div><span>03 / LEGAL</span><h3>Legal</h3><p>Marketing systems for law firms that connect high-intent traffic with better intake, tracking, and case qualification.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
       </div>
     </section>
 
@@ -125,7 +125,7 @@ export default function Home() {
 
     <section className="section work-section" id="work">
       <SectionTitle tag="CASE STUDIES" title="Built to create" italic="measurable momentum." description="A selection of client work across home services, healthcare and professional services."/>
-      <div className="case-grid">{caseStudies.map((c,i)=><Link href={`/case-studies/${c.slug}`} className="case-card" key={c.slug}><div className="case-image"><img src={A+`/figma/case-studies/${c.image}`} alt={c.name}/><span>0{i+1}</span><i><ArrowUpRight size={18}/></i></div><div className="case-meta"><span>{c.name}</span><span>CASE STUDY</span></div><div className="case-result"><strong>{c.result}</strong><p>{c.detail}</p></div><b className="case-link">View Case Study <ArrowUpRight size={15}/></b></Link>)}</div>
+      <div className="case-grid">{caseStudies.map((c,i)=><Link href={`/case-studies/${c.slug}`} className="case-card" key={c.slug}><div className="case-image"><img src={c.image} alt={c.name} loading="lazy"/><span>0{i+1}</span><i><ArrowUpRight size={18}/></i></div><div className="case-meta"><span>{c.name}</span><span>CASE STUDY</span></div><div className="case-result"><strong>{c.result}</strong><p>{c.detail}</p></div><b className="case-link">View Case Study <ArrowUpRight size={15}/></b></Link>)}</div>
       <div className="center-action"><CTA>See All Case Studies</CTA></div>
     </section>
 
