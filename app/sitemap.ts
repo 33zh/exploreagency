@@ -1,6 +1,6 @@
 import type {MetadataRoute} from "next";
 
-const base="https://www.explore.agency";
+const base="https://contractmeetings.com";
 const caseStudies=[
 "drain-ridge","automatic-masonry","blackstone-home-services","hair-transplant-centre-toronto",
 "stonebridge-tax-resolutions","morgan-model-management","revamp-wellness","knd-complex-litigation",
