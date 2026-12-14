@@ -115,9 +115,9 @@ export default function Home() {
     <section className="section industries" id="industries">
       <SectionTitle tag="WHO WE HELP" title="Built for industries where" italic="performance matters." description="Specialized marketing systems for service businesses operating in competitive, high-consideration markets."/>
       <div className="industry-grid">
-        <Link href="/industries/home-services" className="industry-card"><img src={A+"/figma/services/home-services.jpg"} alt="Home services"/><div><span>01 / HOME SERVICES</span><h3>Home Services</h3><p>Paid media, landing pages, call tracking, and follow-up systems built to turn local demand into booked jobs.</p><b>Learn More <ArrowUpRight size={16}/></b></div></a>
-        <Link href="/industries/healthcare" className="industry-card"><img src={A+"/figma/services/healthcare.jpg"} alt="Healthcare"/><div><span>02 / HEALTHCARE</span><h3>Healthcare</h3><p>HIPAA-aware campaigns, patient funnels, and reporting systems designed to attract the right inquiries and improve intake quality.</p><b>Learn More <ArrowUpRight size={16}/></b></div></a>
-        <Link href="/industries/legal" className="industry-card"><img src={A+"/figma/services/legal.jpg"} alt="Legal"/><div><span>03 / LEGAL</span><h3>Legal</h3><p>Marketing systems for law firms that connect high-intent traffic with better intake, tracking, and case qualification.</p><b>Learn More <ArrowUpRight size={16}/></b></div></a>
+        <Link href="/industries/home-services" className="industry-card"><img src={A+"/figma/services/home-services.jpg"} alt="Home services"/><div><span>01 / HOME SERVICES</span><h3>Home Services</h3><p>Paid media, landing pages, call tracking, and follow-up systems built to turn local demand into booked jobs.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
+        <Link href="/industries/healthcare" className="industry-card"><img src={A+"/figma/services/healthcare.jpg"} alt="Healthcare"/><div><span>02 / HEALTHCARE</span><h3>Healthcare</h3><p>HIPAA-aware campaigns, patient funnels, and reporting systems designed to attract the right inquiries and improve intake quality.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
+        <Link href="/industries/legal" className="industry-card"><img src={A+"/figma/services/legal.jpg"} alt="Legal"/><div><span>03 / LEGAL</span><h3>Legal</h3><p>Marketing systems for law firms that connect high-intent traffic with better intake, tracking, and case qualification.</p><b>Learn More <ArrowUpRight size={16}/></b></div></Link>
       </div>
     </section>
 
