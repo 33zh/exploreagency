@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-  : process.env.VERCEL_URL
-    ? new URL(`https://${process.env.VERCEL_URL}`)
-    : undefined;
+const siteUrl = new URL("https://contractmeetings.com");
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
