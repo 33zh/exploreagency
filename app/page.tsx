@@ -88,7 +88,7 @@ export default function Home() {
         <div className="hero-actions"><CTA>Discovery with Co-Founder</CTA><Link className="text-link" href="/case-studies">See Our Work <ArrowUpRight size={15}/></Link></div>
       </div>
       <div className="hero-visual">
-        <div className="hero-visual-image"><img src={A+"/figma/tab-bars/paid-media.svg"} alt="Paid media campaign performance preview"/></div>
+        <div className="hero-visual-image"><div className="hero-dashboard"><span>CAMPAIGN PERFORMANCE</span><strong>3.75×</strong><small>Average return on ad spend</small><div className="hero-bars"><i/><i/><i/><i/><i/><i/></div><footer><b>Revenue growth</b><em>+19% this quarter</em></footer></div></div>
         <div className="hero-visual-note"><span><Check size={15}/></span><div><b>From first click to booked job</b><small>Connected acquisition and conversion</small></div></div>
       </div>
       <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line"></div><span>01 / 06</span></div>
