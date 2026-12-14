@@ -41,7 +41,7 @@ function Eyebrow({children,dark=false}:{children:React.ReactNode;dark?:boolean})
   return <div className={`eyebrow ${dark?"dark":""}`}><i/>{children}</div>;
 }
 function Logo({light=false}:{light?:boolean}) {
-  return <Link href="/" className={`brand ${light?"brand-light":""}`} aria-label="ContractMeetings home"><span className="brand-wordmark">EXPLORE<span>AGENCY</span></span></Link>;
+  return <Link href="/" className={`brand ${light?"brand-light":""}`} aria-label="ContractMeetings home"><span className="brand-wordmark">CONTRACT<span>MEETINGS</span></span></Link>;
 }
 function SectionTitle({tag,title,italic,description}:{tag:string;title:string;italic?:string;description?:string}) {
   return <div className="section-head"><div><Eyebrow dark>{tag}</Eyebrow><h2>{title} {italic&&<em>{italic}</em>}</h2></div>{description&&<p>{description}</p>}</div>;
